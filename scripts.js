@@ -84,7 +84,18 @@ equal.addEventListener("click", function() {
 
 });
 dot.addEventListener("click", function() {
-    clickDigit('.');
+    let str = input.textContent;
+    let go = true;
+    for (let i=0; i<str.length; i++) {
+        if (str[i] == '.') {
+            go = false;
+        }
+    }
+    if (go) {
+        clickDigit('.');
+    } else {
+        return;
+    }  
 });
 addBtn.addEventListener("click", function() {
     let str = input.textContent;
