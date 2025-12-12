@@ -9,6 +9,13 @@ const seven = document.getElementById("7");
 const eight = document.getElementById("8");
 const nine = document.getElementById("9");
 const zero = document.getElementById("0");
+const equal = document.getElementById("equal");
+const dot = document.getElementById("dot");
+const addBtn = document.getElementById("add");
+const subtractBtn = document.getElementById("subtract");
+const multiplyBtn = document.getElementById("multiply");
+const divideBtn = document.getElementById("divide");
+const clearBtn = document.getElementById("clear");
 
 one.addEventListener("click", function() {
     clickDigit(1);
@@ -40,25 +47,79 @@ nine.addEventListener("click", function() {
 zero.addEventListener("click", function() {
     clickDigit(0);
 });
+equal.addEventListener("click", function() {
+    let str = input.textContent;
+    let symbol = '';
+    for (let i=0; i<str.length; i++) {
+        if (str[i] == '+' || str[i] == '-' || str[i] == '*' || str[i] == '/' ) {
+            symbol = str[i];
+            console.log(symbol);
+        }
+    }
+    let strSplit = str.split(/[x^/*+-]/);
+    console.log(str);
+    console.log(strSplit);
+
+    if(strSplit.length>2) {
+        input.textContent = '';
+        return;
+    }
+    let a = strSplit[0];
+    let b = strSplit[1];
+    switch (symbol) {
+        case '+':
+            operate(add, a, b);
+            break;
+        case '-':
+            operate(subtract, a, b);
+            break;
+        case '*':
+            operate(multiply, a, b);
+            break;
+        case '/':
+            operate(divide, a, b);
+            break;
+    }
+
+});
+dot.addEventListener("click", function() {
+    clickDigit('.');
+});
+addBtn.addEventListener("click", function() {
+    clickDigit('+');
+});
+subtractBtn.addEventListener("click", function() {
+    clickDigit('-');
+});
+multiplyBtn.addEventListener("click", function() {
+    clickDigit('*');
+});
+divideBtn.addEventListener("click", function() {
+    clickDigit('/');
+});
+clearBtn.addEventListener("click", function() {
+    input.textContent = '';
+});
+
 
 function operate(func, a, b) {
-    return func(a, b);
+    input.textContent = func(a, b);
 }
 
 function add(a, b){
-    return a+b;
+    return Number(a)+Number(b);
 }
 
 function subtract(a, b){
-    return a-b;
+    return Number(a)-Number(b);
 }
 
 function multiply(a, b){
-    return a*b;
+    return Number(a)*Number(b);
 }
 
 function divide(a, b){
-    return a/b;
+    return Number(a)/Number(b);
 }
 
 function clickDigit(digit) {
