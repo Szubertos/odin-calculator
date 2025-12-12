@@ -48,6 +48,7 @@ zero.addEventListener("click", function() {
     clickDigit(0);
 });
 equal.addEventListener("click", function() {
+    console.log("equal");
     let str = input.textContent;
     let symbol = '';
     for (let i=0; i<str.length; i++) {
@@ -86,16 +87,65 @@ dot.addEventListener("click", function() {
     clickDigit('.');
 });
 addBtn.addEventListener("click", function() {
-    clickDigit('+');
+    let str = input.textContent;
+    let go = true;
+    for (let i=0; i<str.length; i++) {
+        if (str[i] == '+' || str[i] == '-' || str[i] == '*' || str[i] == '/' ) {
+            console.log("false");
+            go = false;
+        }
+    }
+    if (go){
+        clickDigit('+');
+    } else {
+        document.getElementById("equal").click();
+    }
+    
 });
 subtractBtn.addEventListener("click", function() {
-    clickDigit('-');
+    let str = input.textContent;
+    let go = true;
+    for (let i=0; i<str.length; i++) {
+        if (str[i] == '+' || str[i] == '-' || str[i] == '*' || str[i] == '/' ) {
+            console.log("false");
+            go = false;
+        }
+    }
+    if (go){
+        clickDigit('-');
+    } else {
+        document.getElementById("equal").click();
+    }
 });
 multiplyBtn.addEventListener("click", function() {
-    clickDigit('*');
+    let str = input.textContent;
+    let go = true;
+    for (let i=0; i<str.length; i++) {
+        if (str[i] == '+' || str[i] == '-' || str[i] == '*' || str[i] == '/' ) {
+            console.log("false");
+            go = false;
+        }
+    }
+    if (go){
+        clickDigit('*');
+    } else {
+        document.getElementById("equal").click();
+    }
 });
 divideBtn.addEventListener("click", function() {
-    clickDigit('/');
+    let str = input.textContent;
+    let go = true;
+    for (let i=0; i<str.length; i++) {
+        if (str[i] == '+' || str[i] == '-' || str[i] == '*' || str[i] == '/' ) {
+            console.log("false");
+            go = false;
+        }
+    }
+    if (go){
+        clickDigit('/');
+    } else {
+        document.getElementById("equal").click();
+    }
 });
 clearBtn.addEventListener("click", function() {
     input.textContent = '';
